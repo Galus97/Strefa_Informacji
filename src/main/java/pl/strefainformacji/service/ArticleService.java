@@ -109,11 +109,11 @@ public class ArticleService {
     }
 
     @Transactional(readOnly = true)
-    public ArticleResponse getArticleByTitle(String title, Pageable pageable) {
+    public ArticleResponse getArticleByTitle(String title) {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException(ErrorMessages.INVALID_PARAM);
         }
-        return ArticleMapper.toArticleResponse(articleRepository.findByTitleContainingIgnoreCase(title, pageable));
+        return ArticleMapper.toArticleResponse(articleRepository.findByTitleContainingIgnoreCase(title));
     }
 
     @Transactional(readOnly = true)
