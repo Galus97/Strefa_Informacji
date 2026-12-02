@@ -33,21 +33,25 @@ public class UserData {
     private String street;
 
     @NotNull
+    @Column(name = "street_number")
     private Integer streetNumber;
 
     @NotNull
+    @Column(name = "apartment_number")
     private Integer apartmentNumber;
 
     @NotBlank
+    @Column(name = "zip_code")
     private String zipCode;
 
     @NotNull
+    @Column(name = "phone_number")
     private Integer phoneNumber;
 
     @OneToOne
     @JoinColumn(name = "user_id")
     private User user;
 
-    @Column(nullable = false, name = "is_deleted") // add this
+    @Column(nullable = false, name = "is_deleted")
     private boolean isDeleted = false;
 }

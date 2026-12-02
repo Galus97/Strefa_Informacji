@@ -24,5 +24,5 @@ public interface ArticleRepository extends JpaRepository<Article, Long>, JpaSpec
             @Param("to") LocalDateTime to,
             Pageable pageable);
 
-    Article findByTitleContainingIgnoreCase(String title, Pageable pageable);
+    Article findByTitleContainingIgnoreCase(String title);
 }
