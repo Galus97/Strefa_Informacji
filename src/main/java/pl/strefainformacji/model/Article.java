@@ -39,12 +39,18 @@ public class Article {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "article_categories", joinColumns = @JoinColumn(name = "article_id"))
     @NotNull
     @Enumerated(EnumType.STRING)
+    @Column(name = "category")
     private List<Category> categories;
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "article_tags", joinColumns = @JoinColumn(name = "article_id"))
     @NotNull
     @Enumerated(EnumType.STRING)
+    @Column(name = "tag")
     private List<Tag> tags;
 
     @CreationTimestamp
