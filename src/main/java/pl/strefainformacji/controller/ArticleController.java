@@ -71,9 +71,8 @@ public class ArticleController {
 
     @GetMapping("/by-title")
     public ResponseEntity<ArticleResponse> getArticleByTitle(
-            @RequestParam String title,
-            Pageable pageable) {
-        return ResponseEntity.ok(articleService.getArticleByTitle(title, pageable));
+            @RequestParam String title) {
+        return ResponseEntity.ok(articleService.getArticleByTitle(title));
     }
 
     @GetMapping("/search")
