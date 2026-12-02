@@ -15,7 +15,6 @@ public class UserMapper {
                 user.getFirstName(),
                 user.getLastName(),
                 user.getEmail(),
-                user.isEnabled(),
                 user.isSubscriber()
         );
     }
@@ -27,7 +26,6 @@ public class UserMapper {
                 .email(userRequest.getEmail())
                 .password(userRequest.getPassword())
                 .isSubscriber(false)
-                .enabled(false)
                 .build();
     }
 }
