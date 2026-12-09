@@ -1,31 +1,47 @@
 package pl.strefainformacji.mapper;
 
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 import org.springframework.stereotype.Component;
+import pl.strefainformacji.component.Category;
+import pl.strefainformacji.component.Tag;
+import pl.strefainformacji.conifiguration.MapperConfig;
 import pl.strefainformacji.dto.request.ArticleRequest;
 import pl.strefainformacji.dto.response.ArticleResponse;
 import pl.strefainformacji.model.Article;
 
-@Component
-public class ArticleMapper {
+import java.util.List;
 
-    public static ArticleResponse toArticleResponse(Article article) {
-        return new ArticleResponse(
-                article.getArticleId(),
-                article.getTitle(),
-                article.getShortDescription(),
-                article.getDescription(),
-                article.getCategories(),
-                article.getTags(),
-                article.getCreatedAt());
+@Mapper(config = MapperConfig.class)
+public interface ArticleMapper {
+
+    @Mapping(target = "articleId", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "deleted", ignore = true)
+    Article toArticleModel(ArticleRequest articleRequest);
+
+    @Mapping(source = "categories", target = "categories", qualifiedByName = "categoriesToDisplayNames")
+    @Mapping(source = "tags", target = "tags", qualifiedByName = "tagsToDisplayNames")
+    ArticleResponse toArticleResponse(Article article);
+
+    @Named("categoriesToDisplayNames")
+    default List<String> mapCategoriesToDisplayNames(List<Category> categories) {
+        if (categories == null) {
+            return List.of();
+        }
+        return categories.stream()
+                .map(Category::getDisplayName)
+                .toList();
     }
 
-    public static Article toArticleModel(ArticleRequest articleRequest) {
-        return Article.builder()
-                .title(articleRequest.getTitle())
-                .shortDescription(articleRequest.getShortDescription())
-                .description(articleRequest.getDescription())
-                .categories(articleRequest.getCategories())
-                .tags(articleRequest.getTags())
-                .build();
+    @Named("tagsToDisplayNames")
+    default List<String> mapTagsToDisplayNames(List<Tag> tags) {
+        if (tags == null) {
+            return List.of();
+        }
+        return tags.stream()
+                .map(Tag::getDisplayName)
+                .toList();
     }
 }
