@@ -1,10 +1,13 @@
 package pl.strefainformacji.security;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
 import java.util.Date;
@@ -30,4 +33,11 @@ public class JwtUtil {
                 .compact();
     }
 
+    public boolean isValidToken(String token) {
+        Jws<Claims> claimsJws = Jwts.parser()
+                .verifyWith((SecretKey) secret)
+                .build()
+                .parseSignedClaims(token);
+        return !claimsJws.getPayload().getExpiration().before(new Date());
+    }
 }
