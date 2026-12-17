@@ -19,7 +19,8 @@ public enum Tag {
     ENERGETYKA("Transformacja Energetyczna"),
     MEDIA("Media i Informacja"),
     MIGRACJE("Migracje i Granice"),
-    EDUKACJA("Edukacja i Szkolnictwo");
+    EDUKACJA("Edukacja i Szkolnictwo"),
+    SPRING("Framework Spring");
 
     private final String displayName;
 

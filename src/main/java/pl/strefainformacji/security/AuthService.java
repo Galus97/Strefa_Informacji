@@ -20,7 +20,6 @@ import pl.strefainformacji.util.RegisterValidator;
 import pl.strefainformacji.util.ServiceValidator;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -34,16 +33,6 @@ public class AuthService {
     private final UserRepository userRepository;
 
     public UserLoginResponse authenticate (UserLoginRequest request) {
-        Optional<User> user = userRepository.findByEmail(request.getEmail());
-        if (user.isEmpty()) {
-            throw new RuntimeException("user.isEmpty()");
-        }
-
-        String passwordFromDb = user.get().getPassword();
-        if (!passwordEncoder.matches(request.getPassword(), passwordFromDb)) {
-            throw new RuntimeException("passwordEncoder.matches(request.getPassword(), passwordFromDb)");
-        }
-
         Authentication authenticate = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
                 request.getEmail(), request.getPassword()));
         String token = jwtUtil.generateToken(authenticate.getName());
