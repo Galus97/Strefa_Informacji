@@ -12,8 +12,7 @@ import pl.strefainformacji.dto.request.UserRegisterRequest;
 import pl.strefainformacji.dto.response.UserLoginResponse;
 import pl.strefainformacji.dto.response.UserResponse;
 import pl.strefainformacji.exception.ValidationException;
-import pl.strefainformacji.service.AuthenticationService;
-import pl.strefainformacji.service.UserService;
+import pl.strefainformacji.security.AuthService;
 
 import java.net.URI;
 
@@ -21,13 +20,13 @@ import java.net.URI;
 @RequiredArgsConstructor
 @RequestMapping("/auth")
 public class AuthController {
-    private final UserService userService;
-    private final AuthenticationService authenticationService;
+
+    private final AuthService authService;
 
     @PostMapping("/registration")
     public ResponseEntity<?> saveUser(@RequestBody @Valid UserRegisterRequest request) {
         try {
-            UserResponse savedUser = userService.saveNewUser(request);
+            UserResponse savedUser = authService.saveNewUser(request);
             return ResponseEntity.created(URI.create("/user/" + savedUser.userId()))
                     .body(savedUser);
         } catch (ValidationException e) {
@@ -37,6 +36,6 @@ public class AuthController {
 
     @PostMapping("/login")
     public UserLoginResponse login(@RequestBody @Valid UserLoginRequest request) {
-        return authenticationService.authenticate(request);
+        return authService.authenticate(request);
     }
 }
