@@ -1,27 +1,16 @@
 package pl.strefainformacji.mapper;
 
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import pl.strefainformacji.conifiguration.MapperConfig;
 import pl.strefainformacji.dto.request.ImageRequest;
 import pl.strefainformacji.dto.response.ImageResponse;
 import pl.strefainformacji.model.Image;
 
-@Component
-public class ImageMapper {
+@Mapper(config = MapperConfig.class)
+public interface ImageMapper {
+    @Mapping(target = "imageId", ignore = true)
+    ImageResponse toImageResponse(Image image);
 
-    public static ImageResponse toImageResponse(Image image) {
-        return new ImageResponse(
-                image.getImageId(),
-                image.getSrcImg(),
-                image.getAltImg(),
-                image.getArticle().getArticleId()
-        );
-    }
-
-    // Setup Article in service, because there I have access to articleService
-    public static Image toImageModel(ImageRequest imageRequest) {
-        return Image.builder()
-                .srcImg(imageRequest.getSrcImg())
-                .altImg(imageRequest.getAltImg())
-                .build();
-    }
+    Image toImageModel(ImageRequest imageRequest);
 }
