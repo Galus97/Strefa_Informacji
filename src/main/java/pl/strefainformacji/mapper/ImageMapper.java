@@ -9,8 +9,12 @@ import pl.strefainformacji.model.Image;
 
 @Mapper(config = MapperConfig.class)
 public interface ImageMapper {
-    @Mapping(target = "imageId", ignore = true)
+
+    @Mapping(source = "article.articleId", target = "articleId")
     ImageResponse toImageResponse(Image image);
 
+    @Mapping(target = "imageId", ignore = true)
+    @Mapping(target = "isDeleted", ignore = true)
+    @Mapping(target = "article", source = "articleId", qualifiedByName = "articleById")
     Image toImageModel(ImageRequest imageRequest);
 }
