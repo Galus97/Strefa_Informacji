@@ -23,19 +23,20 @@ public class ImageService {
     private final MessageService messageService;
     private final ArticleService articleService;
     private final ServiceValidator serviceValidator;
+    private final ImageMapper imageMapper;
 
     public ImageResponse getImage(Long imageId) {
         serviceValidator.throwIfIdIsNotValid(imageId, ErrorMessages.INVALID_IMAGE_ID);
-        return ImageMapper.toImageResponse(getImageOrThrow(imageId));
+        return imageMapper.toImageResponse(getImageOrThrow(imageId));
     }
 
     public ImageResponse saveImage(ImageRequest imageRequest) {
         serviceValidator.throwIfRequestIsNull(imageRequest, ErrorMessages.IMAGE_REQUEST_IS_NULL);
 
-        Image image = ImageMapper.toImageModel(imageRequest);
+        Image image = imageMapper.toImageModel(imageRequest);
         image.setArticle(articleService.getArticleOrThrowIfNotExist(imageRequest.getArticleId()));
 
-        return ImageMapper.toImageResponse(imageRepository.save(image));
+        return imageMapper.toImageResponse(imageRepository.save(image));
     }
 
     public ImageResponse updateImage(ImageRequest imageRequest) {
@@ -47,7 +48,7 @@ public class ImageService {
         existingImage.setAltImg(imageRequest.getAltImg());
         existingImage.setArticle(articleService.getArticleOrThrowIfNotExist(imageRequest.getArticleId()));
 
-        return ImageMapper.toImageResponse(imageRepository.save(existingImage));
+        return imageMapper.toImageResponse(imageRepository.save(existingImage));
     }
 
     public void deleteImage(Long imageId) {
@@ -59,7 +60,7 @@ public class ImageService {
         Article article = articleService.getArticleOrThrowIfNotExist(articleId);
         return imageRepository.findAllByArticle(article)
                 .stream()
-                .map(ImageMapper::toImageResponse)
+                .map(imageMapper::toImageResponse)
                 .toList();
     }
 
