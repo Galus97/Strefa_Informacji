@@ -49,4 +49,8 @@ public class User {
 
     @Column(nullable = false, name = "is_deleted")
     private boolean isDeleted = false;
+
+    public User(Long userId) {
+        this.userId = userId;
+    }
 }
