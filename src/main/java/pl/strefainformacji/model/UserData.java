@@ -46,7 +46,7 @@ public class UserData {
 
     @NotNull
     @Column(name = "phone_number")
-    private Integer phoneNumber;
+    private String phoneNumber;
 
     @OneToOne
     @JoinColumn(name = "user_id")

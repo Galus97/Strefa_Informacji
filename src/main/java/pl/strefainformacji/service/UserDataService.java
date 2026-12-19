@@ -12,31 +12,34 @@ import pl.strefainformacji.model.User;
 import pl.strefainformacji.model.UserData;
 import pl.strefainformacji.exception.UserDataNotFoundException;
 import pl.strefainformacji.repository.UserDataRepository;
+import pl.strefainformacji.repository.UserRepository;
 import pl.strefainformacji.util.ServiceValidator;
 
 @Service
 @RequiredArgsConstructor
 public class UserDataService {
     private final UserDataRepository userDataRepository;
+    private final UserRepository userRepository;
     private final MessageService messageService;
     private final ServiceValidator serviceValidator;
-
+    private final UserDataMapper userDataMapper;
 
     @Transactional(readOnly = true)
     public UserDataResponse getUserDataByUser(User user) {
         UserData userData = userDataRepository.findByUser(user)
                 .orElseThrow(() -> new UserDataNotFoundException(ErrorMessages.USER_DATA_NOT_FOUND_BY_USER));
 
-        return UserDataMapper.toUserDataResponse(userData);
+        return userDataMapper.toUserDataResponse(userData);
     }
 
     @Transactional
     public UserDataResponse saveUserData(UserDataRequest userDataRequest, User user) {
         serviceValidator.throwIfRequestIsNull(userDataRequest, ErrorMessages.USER_DATA_REQUEST_IS_NULL);
 
-        UserData userData = userDataRepository.save(UserDataMapper.toUserDataModel(userDataRequest, user));
+        User userRef = userRepository.getReferenceById(user.getUserId());
+        UserData userData = userDataRepository.save(userDataMapper.toUserDataModel(userDataRequest, userRef));
 
-        return UserDataMapper.toUserDataResponse(userData);
+        return userDataMapper.toUserDataResponse(userData);
     }
 
     @Transactional
@@ -52,7 +55,7 @@ public class UserDataService {
         existingUserData.setZipCode(userDataRequest.getZipCode());
         existingUserData.setPhoneNumber(userDataRequest.getPhoneNumber());
 
-        return UserDataMapper.toUserDataResponse(userDataRepository.save(existingUserData));
+        return userDataMapper.toUserDataResponse(userDataRepository.save(existingUserData));
     }
 
     @Transactional

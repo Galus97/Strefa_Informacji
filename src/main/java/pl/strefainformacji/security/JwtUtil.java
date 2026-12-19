@@ -1,11 +1,11 @@
-package pl.strefainformacji.util;
+package pl.strefainformacji.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import io.jsonwebtoken.security.Keys;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -16,13 +16,14 @@ import java.util.function.Function;
 @Component
 public class JwtUtil {
     private Key secret;
-
-    public JwtUtil(@Value("${jwt.secret}") String secretString) {
-        secret = Keys.hmacShaKeyFor(secretString.getBytes(StandardCharsets.UTF_8));
-    }
-
-    @Value("${jwt.expiration}")
     private long expiration;
+
+    public JwtUtil(
+            @Value("${jwt.secret}") String secretString,
+            @Value("${jwt.expiration}") long expiration) {
+        secret = Keys.hmacShaKeyFor(secretString.getBytes(StandardCharsets.UTF_8));
+        this.expiration = expiration;
+    }
 
     public String generateToken(String username) {
         return Jwts.builder()
@@ -38,8 +39,7 @@ public class JwtUtil {
                 .verifyWith((SecretKey) secret)
                 .build()
                 .parseSignedClaims(token);
-
-        return claimsJws.getPayload().getExpiration().before(new Date());
+        return !claimsJws.getPayload().getExpiration().before(new Date());
     }
 
     public String getUserName(String token) {

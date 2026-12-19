@@ -20,5 +20,5 @@ public class UserDataRequest {
     @NotBlank
     private String zipCode;
     @NotNull
-    private Integer phoneNumber;
+    private String phoneNumber;
 }
