@@ -59,4 +59,9 @@ public class Article {
 
     @Column(nullable = false, name = "is_deleted")
     private boolean isDeleted = false;
+
+    public Article(Long articleId) {
+        this.articleId = articleId;
+    }
+
 }

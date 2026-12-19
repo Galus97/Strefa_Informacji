@@ -1,31 +1,20 @@
 package pl.strefainformacji.mapper;
 
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import pl.strefainformacji.conifiguration.MapperConfig;
 import pl.strefainformacji.dto.request.UserDataRequest;
 import pl.strefainformacji.dto.response.UserDataResponse;
 import pl.strefainformacji.model.User;
 import pl.strefainformacji.model.UserData;
 
-public class UserDataMapper {
-    public static UserDataResponse toUserDataResponse(UserData userData) {
-        return new UserDataResponse(
-                userData.getCity(),
-                userData.getStreet(),
-                userData.getStreetNumber(),
-                userData.getApartmentNumber(),
-                userData.getZipCode(),
-                userData.getPhoneNumber()
-        );
-    }
+@Mapper(config = MapperConfig.class)
+public interface UserDataMapper {
 
-    public static UserData toUserDataModel(UserDataRequest userDataRequest, User user) {
-        return UserData.builder()
-                .city(userDataRequest.getCity())
-                .street(userDataRequest.getStreet())
-                .streetNumber(userDataRequest.getStreetNumber())
-                .apartmentNumber(userDataRequest.getApartmentNumber())
-                .zipCode(userDataRequest.getZipCode())
-                .phoneNumber(userDataRequest.getPhoneNumber())
-                .user(user)
-                .build();
-    }
+    UserDataResponse toUserDataResponse(UserData userData);
+
+    @Mapping(target = "userDataId", ignore = true)
+    @Mapping(target = "isDeleted", ignore = true)
+    @Mapping(target = "user", source = "user")
+    UserData toUserDataModel(UserDataRequest userDataRequest, User user);
 }

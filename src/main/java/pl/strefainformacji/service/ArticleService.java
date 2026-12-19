@@ -32,18 +32,19 @@ public class ArticleService {
     private final MessageService messageService;
     private final ServiceValidator serviceValidator;
     private final ArticleSpecificationBuilder articleSpecificationBuilder;
+    private final ArticleMapper articleMapper;
 
     @Transactional(readOnly = true)
     public ArticleResponse getArticleResponse(Long articleId) {
         serviceValidator.throwIfIdIsNotValid(articleId, ErrorMessages.INVALID_ARTICLE_ID);
-        return ArticleMapper.toArticleResponse(getArticleOrThrowIfNotExist(articleId));
+        return articleMapper.toArticleResponse(getArticleOrThrowIfNotExist(articleId));
     }
 
     @Transactional
     public ArticleResponse saveArticle(ArticleRequest articleRequest) {
         serviceValidator.throwIfRequestIsNull(articleRequest, ErrorMessages.ARTICLE_REQUEST_IS_NULL);
-        Article article = articleRepository.save(ArticleMapper.toArticleModel(articleRequest));
-        return ArticleMapper.toArticleResponse(article);
+        Article article = articleRepository.save(articleMapper.toArticleModel(articleRequest));
+        return articleMapper.toArticleResponse(article);
     }
 
     @Transactional
@@ -62,14 +63,14 @@ public class ArticleService {
         article.setDescription(articleRequest.getDescription());
         article.setShortDescription(articleRequest.getShortDescription());
 
-        return ArticleMapper.toArticleResponse(articleRepository.save(article));
+        return articleMapper.toArticleResponse(articleRepository.save(article));
     }
 
     @Transactional(readOnly = true)
     public List<ArticleResponse> getAllArticles(Pageable pageable) {
          return articleRepository.findAll(pageable)
                  .stream()
-                 .map(ArticleMapper::toArticleResponse)
+                 .map(articleMapper::toArticleResponse)
                  .toList();
     }
 
@@ -77,7 +78,7 @@ public class ArticleService {
     public List<ArticleResponse> getArticlesByCategory(List<Category> categories, Pageable pageable) {
         return articleRepository.findAllArticlesByCategories(categories, pageable)
                 .stream()
-                .map(ArticleMapper::toArticleResponse)
+                .map(articleMapper::toArticleResponse)
                 .toList();
     }
 
@@ -85,7 +86,7 @@ public class ArticleService {
     public List<ArticleResponse> getArticleByTags(List<Tag> tags) {
         return articleRepository.findArticlesByTags(tags)
                 .stream()
-                .map(ArticleMapper::toArticleResponse)
+                .map(articleMapper::toArticleResponse)
                 .toList();
     }
 
@@ -101,7 +102,7 @@ public class ArticleService {
 
             return articleRepository.findAllByCreatedAtBetween(fromDate, toDate, pageable)
                     .stream()
-                    .map(ArticleMapper::toArticleResponse)
+                    .map(articleMapper::toArticleResponse)
                     .toList();
         } catch (DateTimeParseException e) {
             throw new IllegalArgumentException(ErrorMessages.INVALID_FORMAT_PARAMS);
@@ -113,7 +114,7 @@ public class ArticleService {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException(ErrorMessages.INVALID_PARAM);
         }
-        return ArticleMapper.toArticleResponse(articleRepository.findByTitleContainingIgnoreCase(title));
+        return articleMapper.toArticleResponse(articleRepository.findByTitleContainingIgnoreCase(title));
     }
 
     @Transactional(readOnly = true)
@@ -122,7 +123,7 @@ public class ArticleService {
 
         return articleRepository.findAll(articleSpecification)
                 .stream()
-                .map(ArticleMapper::toArticleResponse)
+                .map(articleMapper::toArticleResponse)
                 .toList();
     }
 

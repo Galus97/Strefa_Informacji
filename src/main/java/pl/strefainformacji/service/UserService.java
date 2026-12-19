@@ -25,28 +25,13 @@ public class UserService {
     private final UserRepository userRepository;
     private final MessageService messageService;
     private final PasswordEncoder passwordEncoder;
-    private final RegisterValidator registerValidator;
     private final ServiceValidator serviceValidator;
+    private final UserMapper userMapper;
 
     @Transactional(readOnly = true)
     public UserResponse getUserResponse(User user){
         serviceValidator.throwIfIdIsNotValid(user.getUserId(), ErrorMessages.INVALID_USER_ID);
-        return UserMapper.toUserResponse(user);
-    }
-
-    @Transactional
-    public UserResponse saveNewUser(UserRegisterRequest userRequest) throws ValidationException {
-        serviceValidator.throwIfRequestIsNull(userRequest, ErrorMessages.USER_REQUEST_IS_NULL);
-        User user = UserMapper.toUserModel(userRequest);
-
-        List<String> validationFailures = registerValidator.validateErrors(user);
-
-        if (validationFailures.isEmpty()) {
-            return UserMapper.toUserResponse(userRepository.save(user));
-        } else  {
-            throw new ValidationException(validationFailures);
-        }
-
+        return userMapper.toUserResponse(user);
     }
 
     @Transactional
@@ -67,7 +52,7 @@ public class UserService {
         if (userRequest.getPassword() != null && !userRequest.getPassword().isEmpty()) {
             existingUser.setPassword(passwordEncoder.encode(userRequest.getPassword()));
         }
-        return UserMapper.toUserResponse(userRepository.save(existingUser));
+        return userMapper.toUserResponse(userRepository.save(existingUser));
     }
 
     //Used in others classes
