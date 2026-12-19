@@ -7,5 +7,5 @@ public record UserDataResponse (
         Integer streetNumber,
         Integer apartmentNumber,
         String zipCode,
-        Integer phoneNumber) {
+        String phoneNumber) {
 }
