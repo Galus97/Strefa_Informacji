@@ -31,6 +31,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final RegisterValidator registerValidator;
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
     public UserLoginResponse authenticate (UserLoginRequest request) {
         Authentication authenticate = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
@@ -46,9 +47,9 @@ public class AuthService {
         List<String> validationFailures = registerValidator.validateErrors(userRequest);
 
         if (validationFailures.isEmpty()) {
-            User user = UserMapper.toUserModel(userRequest);
+            User user = userMapper.toUserModel(userRequest);
             user.setPassword(passwordEncoder.encode(userRequest.getPassword()));
-            return UserMapper.toUserResponse(userRepository.save(user));
+            return userMapper.toUserResponse(userRepository.save(user));
         } else  {
             throw new ValidationException(validationFailures);
         }
