@@ -26,11 +26,12 @@ public class UserService {
     private final MessageService messageService;
     private final PasswordEncoder passwordEncoder;
     private final ServiceValidator serviceValidator;
+    private final UserMapper userMapper;
 
     @Transactional(readOnly = true)
     public UserResponse getUserResponse(User user){
         serviceValidator.throwIfIdIsNotValid(user.getUserId(), ErrorMessages.INVALID_USER_ID);
-        return UserMapper.toUserResponse(user);
+        return userMapper.toUserResponse(user);
     }
 
     @Transactional
@@ -51,7 +52,7 @@ public class UserService {
         if (userRequest.getPassword() != null && !userRequest.getPassword().isEmpty()) {
             existingUser.setPassword(passwordEncoder.encode(userRequest.getPassword()));
         }
-        return UserMapper.toUserResponse(userRepository.save(existingUser));
+        return userMapper.toUserResponse(userRepository.save(existingUser));
     }
 
     //Used in others classes
