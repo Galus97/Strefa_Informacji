@@ -7,7 +7,7 @@ import pl.strefainformacji.dto.request.ImageRequest;
 import pl.strefainformacji.dto.response.ImageResponse;
 import pl.strefainformacji.model.Image;
 
-@Mapper(config = MapperConfig.class)
+@Mapper(config = MapperConfig.class, uses = ArticleMapper.class)
 public interface ImageMapper {
 
     @Mapping(source = "article.articleId", target = "articleId")
