@@ -13,8 +13,7 @@ public enum Category {
     BEZPIECZENSTWO("Bezpieczeństwo i Obronność"),
     EKOLOGIA("Ekologia i Klimat"),
     ZDROWIE("Zdrowie i Medycyna"),
-    KULTURA("Kultura i Historia"),
-    TECHNOLOGY("Technologia");
+    KULTURA("Kultura i Historia");
 
     private final String displayName;
 
