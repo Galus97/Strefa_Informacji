@@ -1,64 +1,17 @@
 package pl.strefainformacji.service;
 
-import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import pl.strefainformacji.component.ErrorMessages;
-import pl.strefainformacji.component.MessageService;
-import pl.strefainformacji.dto.request.UserRegisterRequest;
-import pl.strefainformacji.mapper.UserMapper;
-import pl.strefainformacji.util.RegisterValidator;
 import pl.strefainformacji.dto.request.UserRequest;
 import pl.strefainformacji.dto.response.UserResponse;
 import pl.strefainformacji.model.User;
-import pl.strefainformacji.exception.UserNotFoundException;
-import pl.strefainformacji.exception.ValidationException;
-import pl.strefainformacji.repository.UserRepository;
-import pl.strefainformacji.util.ServiceValidator;
 
-import java.util.List;
 
-@Service
-@RequiredArgsConstructor
-public class UserService {
-    private final UserRepository userRepository;
-    private final MessageService messageService;
-    private final PasswordEncoder passwordEncoder;
-    private final ServiceValidator serviceValidator;
-    private final UserMapper userMapper;
+public interface UserService {
 
-    @Transactional(readOnly = true)
-    public UserResponse getUserResponse(User user){
-        serviceValidator.throwIfIdIsNotValid(user.getUserId(), ErrorMessages.INVALID_USER_ID);
-        return userMapper.toUserResponse(user);
-    }
+    UserResponse getUserResponse(User user);
 
-    @Transactional
-    public void deleteUser(User user){
-        serviceValidator.throwIfIdIsNotValid(user.getUserId(), ErrorMessages.INVALID_USER_ID);
-        userRepository.delete(user);
-    }
+    void deleteUser(User user);
 
-    @Transactional
-    public UserResponse updateUser(UserRequest userRequest, User user){
-        serviceValidator.throwIfRequestIsNull(userRequest, ErrorMessages.USER_REQUEST_IS_NULL);
+    UserResponse updateUser(UserRequest userRequest, User user);
 
-        User existingUser = getUserOrThrowIfNotExist(user.getUserId());
-        existingUser.setFirstName(userRequest.getFirstName());
-        existingUser.setLastName(userRequest.getLastName());
-        existingUser.setEmail(userRequest.getEmail());
-
-        if (userRequest.getPassword() != null && !userRequest.getPassword().isEmpty()) {
-            existingUser.setPassword(passwordEncoder.encode(userRequest.getPassword()));
-        }
-        return userMapper.toUserResponse(userRepository.save(existingUser));
-    }
-
-    //Used in others classes
-    public User getUserOrThrowIfNotExist(Long id){
-        return userRepository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException(
-                        messageService.getMessage(ErrorMessages.USER_NOT_FOUND, id)));
-    }
+    User getUserOrThrowIfNotExist(Long id);
 }
