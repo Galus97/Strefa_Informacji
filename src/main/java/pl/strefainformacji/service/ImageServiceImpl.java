@@ -34,7 +34,7 @@ public class ImageServiceImpl implements ImageService {
         serviceValidator.throwIfRequestIsNull(imageRequest, ErrorMessages.IMAGE_REQUEST_IS_NULL);
 
         Image image = imageMapper.toImageModel(imageRequest);
-        image.setArticle(articleService.getArticleOrThrowIfNotExist(imageRequest.getArticleId()));
+        image.setArticle(articleService.getArticleOrThrow(imageRequest.getArticleId()));
 
         return imageMapper.toImageResponse(imageRepository.save(image));
     }
@@ -46,7 +46,7 @@ public class ImageServiceImpl implements ImageService {
         Image existingImage = getImageOrThrow(imageRequest.getImageId());
         existingImage.setSrcImg(imageRequest.getSrcImg());
         existingImage.setAltImg(imageRequest.getAltImg());
-        existingImage.setArticle(articleService.getArticleOrThrowIfNotExist(imageRequest.getArticleId()));
+        existingImage.setArticle(articleService.getArticleOrThrow(imageRequest.getArticleId()));
 
         return imageMapper.toImageResponse(imageRepository.save(existingImage));
     }
@@ -57,7 +57,7 @@ public class ImageServiceImpl implements ImageService {
     }
 
     public List<ImageResponse> getAllImagesByArticle(Long articleId) {
-        Article article = articleService.getArticleOrThrowIfNotExist(articleId);
+        Article article = articleService.getArticleOrThrow(articleId);
         return imageRepository.findAllByArticle(article)
                 .stream()
                 .map(imageMapper::toImageResponse)

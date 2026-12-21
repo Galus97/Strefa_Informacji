@@ -15,7 +15,7 @@ import java.util.Random;
 
 @Service
 @RequiredArgsConstructor
-public class EmailServiceImpl {
+public class EmailServiceImpl implements EmailService{
     private final JavaMailSender javaMailSender;
     private final MessageService messageService;
     private final CacheManager cacheManager;
