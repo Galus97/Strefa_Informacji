@@ -15,7 +15,7 @@ public class WeatherController {
 
     private final WeatherClient weatherClient;
 
-    @GetMapping("{city}")
+    @GetMapping("/{city}")
     public WeatherResponse getWeather(@PathVariable String city) {
         return weatherClient.getWeather(city);
     }
