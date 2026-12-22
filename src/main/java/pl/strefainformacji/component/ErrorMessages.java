@@ -30,4 +30,8 @@ public final class ErrorMessages {
     public static final String EMAIL_TEXT = "email.text";
     public static final String EMAIL_FORM = "email.form";
     public static final String EMAIL_SUBJECT = "email.subject";
+
+    public static final String WEATHER_API_ERROR = "error.weatherApiError";
+    public static final String WEATHER_API_INTERRUPTED = "error.weatherApiInterrupted";
+    public static final String WEATHER_API_CALL_FAILED = "error.weatherApiCallFailed";
 }
