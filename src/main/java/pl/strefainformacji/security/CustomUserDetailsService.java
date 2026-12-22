@@ -1,4 +1,4 @@
-package pl.strefainformacji.service;
+package pl.strefainformacji.security;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
